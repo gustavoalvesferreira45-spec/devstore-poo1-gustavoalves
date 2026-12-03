@@ -25,5 +25,45 @@ public class GerenciadorEstoque {
         }
 
         return null;
+    }public void ordenarPorPreco() {
+
+    for(int i = 0; i < quantidade - 1; i++) {
+
+        for(int j = 0; j < quantidade - 1 - i; j++) {
+
+            if(produtos[j].getPreco() >
+               produtos[j + 1].getPreco()) {
+
+                Produto aux = produtos[j];
+
+                produtos[j] = produtos[j + 1];
+
+                produtos[j + 1] = aux;
+            }
+        }
     }
+}
+
+public void ordenarPorNome() {
+
+    for(int i = 0; i < quantidade - 1; i++) {
+
+        int menor = i;
+
+        for(int j = i + 1; j < quantidade; j++) {
+
+            if(produtos[j].getNome().compareTo(
+                produtos[menor].getNome()) < 0) {
+
+                menor = j;
+            }
+        }
+
+        Produto aux = produtos[i];
+
+        produtos[i] = produtos[menor];
+
+        produtos[menor] = aux;
+    }
+}
 }
