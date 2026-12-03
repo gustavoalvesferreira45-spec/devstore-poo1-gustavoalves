@@ -1,6 +1,6 @@
 package model;
 
-public class Produto {
+public abstract class Produto {
 
     protected int codigo;
     protected String nome;
