@@ -1,69 +1,104 @@
 package service;
 
+import java.util.ArrayList;
 import model.Produto;
 
 public class GerenciadorEstoque {
 
-    private Produto[] produtos =
-            new Produto[100];
-
-    private int quantidade = 0;
+    private ArrayList<Produto> produtos =
+            new ArrayList<Produto>();
 
     public void adicionarProduto(Produto p) {
 
-        produtos[quantidade] = p;
-        quantidade++;
+        produtos.add(p);
     }
 
     public Produto buscarProdutoPorCodigo(int codigo) {
 
-        for(int i = 0; i < quantidade; i++) {
+        for(Produto p : produtos) {
 
-            if(produtos[i].getCodigo() == codigo) {
-                return produtos[i];
+            if(p.getCodigo() == codigo) {
+
+                return p;
             }
         }
 
         return null;
-    }public void ordenarPorPreco() {
+    }
 
-    for(int i = 0; i < quantidade - 1; i++) {
+    public void removerProduto(int codigo) {
 
-        for(int j = 0; j < quantidade - 1 - i; j++) {
+        for(int i = 0; i < produtos.size(); i++) {
 
-            if(produtos[j].getPreco() >
-               produtos[j + 1].getPreco()) {
+            if(produtos.get(i).getCodigo()
+                    == codigo) {
 
-                Produto aux = produtos[j];
-
-                produtos[j] = produtos[j + 1];
-
-                produtos[j + 1] = aux;
+                produtos.remove(i);
+                break;
             }
         }
     }
-}
 
-public void ordenarPorNome() {
+    public int quantidadeProdutos() {
 
-    for(int i = 0; i < quantidade - 1; i++) {
+        return produtos.size();
+    }
 
-        int menor = i;
+    public void ordenarPorPreco() {
 
-        for(int j = i + 1; j < quantidade; j++) {
+        for(int i = 0; i < produtos.size() - 1; i++) {
 
-            if(produtos[j].getNome().compareTo(
-                produtos[menor].getNome()) < 0) {
+            for(int j = 0;
+                j < produtos.size() - 1 - i;
+                j++) {
 
-                menor = j;
+                if(produtos.get(j).getPreco() >
+                   produtos.get(j + 1).getPreco()) {
+
+                    Produto aux = produtos.get(j);
+
+                    produtos.set(j,
+                            produtos.get(j + 1));
+
+                    produtos.set(j + 1,
+                            aux);
+                }
             }
         }
-
-        Produto aux = produtos[i];
-
-        produtos[i] = produtos[menor];
-
-        produtos[menor] = aux;
     }
-}
+
+    public void ordenarPorNome() {
+
+        for(int i = 0;
+            i < produtos.size() - 1;
+            i++) {
+
+            int menor = i;
+
+            for(int j = i + 1;
+                j < produtos.size();
+                j++) {
+
+                if(produtos.get(j)
+                        .getNome()
+                        .compareTo(
+                          produtos.get(menor)
+                          .getNome()) < 0) {
+
+                    menor = j;
+                }
+            }
+
+            Produto aux =
+                    produtos.get(i);
+
+            produtos.set(
+                    i,
+                    produtos.get(menor));
+
+            produtos.set(
+                    menor,
+                    aux);
+        }
+    }
 }
