@@ -1,0 +1,28 @@
+package model;
+
+public class Vestuario extends Produto {
+
+    private String tamanho;
+    private String material;
+    private double descontoPromocional;
+
+    public Vestuario(int c,
+                     String n,
+                     double p,
+                     String t,
+                     String m,
+                     double d) {
+
+        super(c, n, p);
+
+        tamanho = t;
+        material = m;
+        descontoPromocional = d;
+    }
+
+    public double calcularPrecoFinal() {
+
+        return preco -
+               (preco * descontoPromocional / 100);
+    }
+}
